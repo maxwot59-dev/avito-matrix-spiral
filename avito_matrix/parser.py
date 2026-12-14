@@ -12,8 +12,15 @@ def parse_matrix(content: str) -> list[list[int]]:
     rows: list[list[int]] = []
 
     for line_number, line in enumerate(content.splitlines(), start=1):
+        if not line.strip() or line.lstrip().startswith("+"):
+            continue
+
         match = _ROW_PATTERN.match(line)
         if not match:
+            if "|" in line:
+                raise MatrixFormatError(
+                    f"Некорректный формат строки {line_number} матрицы"
+                )
             continue
 
         cells = [cell.strip() for cell in match.group(1).split("|")]
