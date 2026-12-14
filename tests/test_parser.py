@@ -27,3 +27,8 @@ def test_reject_negative_values():
 def test_reject_empty_content():
     with pytest.raises(MatrixFormatError):
         parse_matrix("нет матрицы")
+
+
+def test_reject_malformed_pipe_row():
+    with pytest.raises(MatrixFormatError):
+        parse_matrix("| 1 | 2 |\n| 3 |\n| 5 | 6 |")
